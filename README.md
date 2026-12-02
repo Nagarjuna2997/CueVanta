@@ -40,7 +40,11 @@ never leaves it. You pick the AI that writes the answers:
 
 - **Ollama:** free, and runs offline on your Mac. Nothing leaves your computer.
 - **OpenRouter:** a free key with free models. It costs $0, and you don't need any paid key.
+- **Groq:** a free key with fast free models, enough for about 55 to 60 answers a day per model.
 - **Your own key** for Claude, ChatGPT or Gemini.
+
+Add backups, and when one provider can't answer (say, OpenRouter's 50 free requests a day are used up), the next one
+does. End with Ollama, and the answers never stop.
 
 Use it for job interviews, team meetings, sales calls and study sessions. There's no account to create and no
 telemetry.
@@ -94,6 +98,11 @@ Microphone.
      **OpenRouter (free models)**. Paste the key into **API key** and click **Save**. **Free models only** is on by
      default, so you pay nothing. Free models allow 50 requests a day (1,000 once you've bought $10 of credits) and
      20 a minute. Each answer is one request, and Settings > AI shows how many are left today.
+   - **Groq (free key, fast models).** Create a free key at
+     [console.groq.com/keys](https://console.groq.com/keys). In **Settings > AI > Provider**, choose
+     **Groq (free plan)**, paste the key into **API key** and click **Save**. Groq's free plan allows about 30 requests
+     a minute and 1,000 a day per model, but only 200,000 tokens a day per model, which is about 55 to 60 answers.
+     Groq says it doesn't train on what you send.
    - **Claude, ChatGPT or Gemini (your own key).** In the same place, choose **Claude (Anthropic)**,
      **ChatGPT (OpenAI)** or **Gemini (Google)**. Paste your key into **API key** and click **Save**. The key is
      stored in the macOS Keychain. The provider bills you for what you use.
@@ -146,6 +155,9 @@ Microphone.
      (Option-Command-Return) from any app. CueVanta answers the latest question it heard.
    - **To ask your own question,** type it in the box and press <kbd>Return</kbd> or click **Send**.
    - **Analyze Screen** reads the screen under the pointer, such as a coding problem or a slide, and answers it.
+   - **A long page that needs scrolling?** Press <kbd>⌥⌘A</kbd> (Option-Command-A) to add the screen to the
+     screenshot tray, scroll, and press it again for the next part, up to 6 screenshots. Then press
+     <kbd>⌥⌘G</kbd>, or click **Answer** in the tray, for one answer from all of them. **Clear** empties the tray.
    - Collapse the panel to a compact bar, or turn on click-through (<kbd>⌥⌘K</kbd>) so clicks go to the app
      underneath. Set its opacity in the panel before the call, or in **Settings > Overlay**.
    - Pause and resume listening, or click **Stop** to end the session. Stop also closes the floating panel.
@@ -161,6 +173,24 @@ Microphone.
    shows the session you just finished in **History**. There you find the transcript, every answer (pinned ones
    first), insights such as your share of the talking and your filler words, and a summary written by your AI.
    Click **Export Markdown…** or **Copy as Markdown** to keep a copy anywhere.
+
+## Backup providers
+
+Free plans run out. In **Settings > AI > Backup Providers**, click **Add Backup** and pick up to three providers that
+answer, in order, when your main one can't: its free requests are used up, it's limiting requests, it's out of credit,
+it can't be reached, or it's too slow to start. A provider that needs a key can be picked once you've saved one: choose
+it as the **Provider**, save its key, then choose your main provider again. Ollama needs no key and never runs out, so
+put it last.
+
+- Each answer says which provider and model wrote it. When a backup answered, the floating window adds one quiet line,
+  such as "OpenRouter's free requests are used up, so Gemini answered."
+- CueVanta remembers a provider that ran out and skips it until it resets. OpenRouter's free requests reset at 00:00
+  UTC.
+- It never switches once an answer has started, and never when a model declined to answer or the conversation is too
+  long.
+- With Ollama among your backups, the running summary of long calls and the summary after each session are written by
+  Ollama, so your main provider's free requests or credit go to answers.
+- A profile's own model applies to your main provider only. Each backup uses the model chosen for it in Settings > AI.
 
 ## Updates
 
@@ -184,7 +214,8 @@ Version 1.0.0 didn't have this yet. If you installed 1.0.0, download the latest 
   `llama3.2` on a MacBook Pro with Apple M6.
 - **Grounded in your documents.** Knowledge search runs on your Mac, and each answer shows which documents it used.
 - **Screen analyzer.** Reads the screen under the pointer and answers a coding question, a multiple-choice question
-  or a slide. Models that read images get the screenshot too.
+  or a slide. For a long page, add up to 6 screenshots as you scroll and get one answer from all of them. Models that
+  read images get the screenshots too.
 - **Profiles:** Interview (with role, company and years of experience), Trivia and Custom (your own instructions).
   Each one has its own default format, documents and model.
 - **Long calls keep working.** Older parts of the conversation are folded into a running summary.
@@ -193,8 +224,8 @@ Version 1.0.0 didn't have this yet. If you installed 1.0.0, download the latest 
 - **History** with transcripts, answers, insights, summaries and Markdown export. You can also record both sides'
   audio (off by default).
 - **Global hotkeys** for every main action.
-- **Any AI:** Ollama, OpenRouter, Claude, ChatGPT, Gemini, or any OpenAI-compatible server such as LM Studio or
-  llama.cpp.
+- **Any AI:** Ollama, OpenRouter, Groq, Claude, ChatGPT, Gemini, or any OpenAI-compatible server such as LM Studio or
+  llama.cpp, with up to three backups that answer when the first can't.
 - **No account, no sign-up, no telemetry.**
 
 ## Keyboard shortcuts
@@ -206,6 +237,7 @@ They work in any app.
 | Start / stop listening | <kbd>⌥⌘L</kbd> |
 | Answer now | <kbd>⌥⌘↩</kbd> |
 | Analyze screen | <kbd>⌥⌘G</kbd> |
+| Add screenshot | <kbd>⌥⌘A</kbd> |
 | Show / hide overlay | <kbd>⌥⌘O</kbd> |
 | Cycle response format | <kbd>⌥⌘T</kbd> |
 | Overlay click-through on / off | <kbd>⌥⌘K</kbd> |
@@ -215,28 +247,39 @@ They work in any app.
 ⌥ is Option, ⌘ is Command and ↩ is Return. Change or clear any of them in **Settings > Hotkeys**. The ⌘ button in
 the panel lists them too.
 
+While the screenshot tray holds screenshots, **Analyze screen** answers from them instead of taking a new one.
+
 ## Privacy and screen sharing
 
 ### Your data
 
 - **Your audio stays on your Mac.** Speech recognition always runs on your Mac. Audio recording is off by default,
   and recordings stay on your Mac too.
-- **With Ollama on your Mac, nothing leaves it.** Once the models are downloaded, CueVanta works offline.
-- **With a cloud AI** (Claude, ChatGPT, Gemini or OpenRouter) or a server on another computer, that service
+- **Screenshots stay in memory.** CueVanta never saves a screenshot to disk. Screenshots in the tray are read on
+  your Mac, and nothing is sent until you ask for the answer. The tray empties after the answer, when you click
+  **Clear**, when a session stops, and when CueVanta quits.
+- **With Ollama on your Mac, nothing leaves it.** Once the models are downloaded, CueVanta works offline. A cloud
+  provider you add as a backup gets the conversation whenever it answers instead.
+- **With a cloud AI** (Claude, ChatGPT, Gemini, OpenRouter or Groq) or a server on another computer, that service
   receives:
   - with each answer: the transcript, the matching knowledge snippets and, when you analyze the screen, the screen
-    text. Models that read images may also get the screenshot; turn off **Send screenshots to models that can read
+    text. Models that read images may also get the screenshots; turn off **Send screenshots to models that can read
     images** in Settings > AI to send only the text;
   - after each session: the transcript, to write the summary. Turn off **Summarize each session when it ends** in
     Settings > Privacy to stop this.
+- **Backups** get the same data when they answer instead of your main provider. With Ollama among your backups,
+  Ollama also gets the transcript to write summaries, even when your main provider answers. Settings > AI and New
+  Session name every company in your chain.
 - **OpenRouter** passes each request to the company that runs the model. Some free models may log prompts or train
   on them. Your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy) decide which companies can get
   them. For confidential calls, use Ollama.
+- **Free tiers:** on Gemini's free tier, Google may use what you send to improve its products, and human reviewers may
+  read it. Groq says it doesn't train on what you send.
 - **Keys** are kept in the macOS Keychain. Everything else is in CueVanta's own folder on your Mac. **Settings > Data**
   shows it, and **Delete All Data…** removes it all, keys included.
 - **Network:** CueVanta only connects to Hugging Face (to download the speech model), your Ollama server, the AI
-  provider or server you chose, and GitHub once a day to see whether a new version is out (only the app's name and
-  version are sent; turn it off in Settings > General).
+  providers or servers you chose (your main provider and any backups), and GitHub once a day to see whether a new
+  version is out (only the app's name and version are sent; turn it off in Settings > General).
 
 ### Hidden from screen sharing
 
@@ -269,6 +312,10 @@ up the volume in your call app.
 **"Ollama isn't running."**
 Open the Ollama app, or run `ollama serve` in Terminal and leave the window open. If the model is missing, run
 `ollama pull llama3.2`. Then click **Check Again** in Settings > AI.
+
+**An answer says another provider wrote it.**
+Your main provider couldn't answer, so a backup did. **Settings > AI > Backup Providers** shows which providers are
+skipped right now, and until when.
 
 **The floating panel is closed or off-screen.**
 Click the CueVanta icon in the menu bar and choose **Show Floating Window**, or press <kbd>⌥⌘O</kbd>. If the panel
@@ -326,7 +373,7 @@ OpenRouter's public model list, which are free and need no account.
 | `App/` | App entry, app delegate and `AppModel`, which owns the services |
 | `Audio/` | Microphone (AVAudioEngine) and system audio (ScreenCaptureKit) capture |
 | `Transcription/` | Voice activity detection, WhisperKit, transcript assembly, echo filter |
-| `LLM/` | Question detection, prompts, answer engine, Ollama, Anthropic and OpenAI-compatible backends |
+| `LLM/` | Question detection, prompts, answer engine, the backup chain, and the Ollama, Anthropic and OpenAI-compatible backends (OpenAI, Gemini, OpenRouter, Groq) |
 | `Knowledge/` | Document import, chunking, embeddings, hybrid search |
 | `Screen/` | Screen capture, Vision text recognition, screen analyzer, capture-hiding self-test |
 | `Overlay/` | The floating panel |
