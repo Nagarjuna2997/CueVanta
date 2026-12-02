@@ -9,7 +9,6 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&amp;logoColor=white" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-000000" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&amp;logoColor=white" alt="Swift 6">
@@ -35,8 +34,8 @@
 
 Paid AI meeting and interview assistants charge a monthly subscription. They also send your audio to their servers.
 
-CueVanta is free and open source, and it runs on your Mac. Speech is turned into text on your Mac, so your audio
-never leaves it. You pick the AI that writes the answers:
+CueVanta is free, and it runs on your Mac. Speech is turned into text on your Mac, so your audio never leaves it. You
+pick the AI that writes the answers:
 
 - **Ollama:** free, and runs offline on your Mac. Nothing leaves your computer.
 - **OpenRouter:** a free key with free models. It costs $0, and you don't need any paid key.
@@ -339,48 +338,3 @@ You are responsible for following the law and the rules of every conversation yo
 transcription laws differ by country and state. Some places require everyone's consent before a conversation is
 recorded or transcribed, even if nothing is saved. Tell the people you speak with that you're transcribing the call.
 Don't use CueVanta where an interview, exam or platform forbids outside help.
-
-## Build from source
-
-You need Xcode 26 or later. The app icon is an Icon Composer file, which older Xcode versions can't compile.
-
-```bash
-git clone https://github.com/Nagarjuna2997/CueVanta.git
-cd CueVanta
-open CueVanta.xcodeproj
-```
-
-Press <kbd>⌘R</kbd>. Swift packages (WhisperKit and its dependencies) resolve on the first build.
-
-**Signing.** To keep macOS permissions across rebuilds, sign with your own Apple developer team. Copy
-`Config/Local.example.xcconfig` to `Config/Local.xcconfig` and set `DEVELOPMENT_TEAM` to your team ID. That file is
-git-ignored, and a free Apple account works. Without it, macOS asks for the permissions again after every rebuild.
-
-**Tests.**
-
-```bash
-xcodebuild test -project CueVanta.xcodeproj -scheme CueVanta -destination 'platform=macOS' -only-testing:CueVantaTests
-```
-
-Tests that need Ollama skip when it isn't running. Set `TEST_RUNNER_CUEVANTA_MODEL_TESTS=1` to also run the tests
-that download a real WhisperKit model. Set `TEST_RUNNER_CUEVANTA_OPENROUTER_LIVE=1` for two checks against
-OpenRouter's public model list, which are free and need no account.
-
-**Architecture.** CueVanta is one SwiftUI + AppKit app target, in Swift 6 with strict concurrency.
-
-| Folder | What it does |
-|---|---|
-| `App/` | App entry, app delegate and `AppModel`, which owns the services |
-| `Audio/` | Microphone (AVAudioEngine) and system audio (ScreenCaptureKit) capture |
-| `Transcription/` | Voice activity detection, WhisperKit, transcript assembly, echo filter |
-| `LLM/` | Question detection, prompts, answer engine, the backup chain, and the Ollama, Anthropic and OpenAI-compatible backends (OpenAI, Gemini, OpenRouter, Groq) |
-| `Knowledge/` | Document import, chunking, embeddings, hybrid search |
-| `Screen/` | Screen capture, Vision text recognition, screen analyzer, capture-hiding self-test |
-| `Overlay/` | The floating panel |
-| `Sessions/` | Session control, storage, Markdown export, insights, summaries |
-| `Profiles/`, `Hotkeys/`, `Permissions/`, `Settings/`, `MenuBar/` | Profiles, global hotkeys, permission checks, settings storage, menu bar menu |
-| `UI/` | Main window, Settings and onboarding |
-
-## License
-
-MIT. See [LICENSE](LICENSE).
