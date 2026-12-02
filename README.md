@@ -24,6 +24,7 @@
 
 <p align="center">
   <a href="https://github.com/Nagarjuna2997/CueVanta/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Mac-0A84FF?style=for-the-badge&amp;logo=apple&amp;logoColor=white" height="44" alt="Download for Mac"></a>
+  <a href="#windows-preview"><img src="https://img.shields.io/badge/Windows%20preview-0078D4?style=for-the-badge" height="44" alt="Windows preview"></a>
 </p>
 
 <p align="center">
@@ -58,6 +59,20 @@ isn't notarized by Apple yet. Close the message (don't move the app to the Trash
 
 **Requirements:** macOS 14 Sonoma or later on a Mac with Apple Silicon (M1 or later). About 150 MB of disk for the
 speech model, plus about 2 GB for `llama3.2` if you use Ollama.
+
+### Windows (preview)
+
+CueVanta 1.1.0 for Windows is out as a preview, for Windows 10 (version 2004 or later) and Windows 11 on 64-bit PCs.
+Download `CueVanta-win-Setup.exe` from the
+[Windows release](https://github.com/Nagarjuna2997/CueVanta/releases/tag/windows-v1.1.0), run it, then open CueVanta
+from the Start menu. The installer isn't signed yet, so SmartScreen may say "Windows protected your PC": click
+**More info**, then **Run anyway**. To use CueVanta without installing it, unzip `CueVanta-win-Portable.zip` into any
+folder and run `CueVanta.exe`.
+
+It works like the Mac app. The shortcuts use <kbd>Ctrl+Shift</kbd> instead of <kbd>⌥⌘</kbd> (for example
+<kbd>Ctrl+Shift+L</kbd> starts or stops listening), and API keys are kept in Windows Credential Manager. If CueVanta
+can't hear you, turn on **Let desktop apps access your microphone** in Windows Settings > Privacy & security >
+Microphone.
 
 ## Get started in 5 minutes
 
