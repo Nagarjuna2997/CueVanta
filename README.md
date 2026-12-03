@@ -55,24 +55,28 @@ telemetry.
 
 ## Download and install
 
-1. Download the `.dmg` file from the [latest release](https://github.com/Nagarjuna2997/CueVanta/releases/latest).
-2. Open it and drag **CueVanta** into **Applications**.
-3. Open CueVanta from **Applications**.
+### The quick way: one line in Terminal
 
-**The first time you open it,** macOS says **"CueVanta" Not Opened** because Apple could not verify it. macOS shows
-this for any downloaded app that isn't notarized by Apple, and CueVanta isn't notarized yet. Click **Done** (not
-**Move to Trash**), then do one of these once:
+1. Open **Terminal**: press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Terminal` and press Return.
+2. Copy this whole line, paste it into Terminal and press Return:
 
-- Go to **System Settings > Privacy & Security**, scroll down to "CueVanta was blocked to protect your Mac", click
-  **Open Anyway**, and confirm with Touch ID or your password.
-- Or paste this into Terminal and press Return, then open CueVanta again:
+```bash
+curl -L -o /tmp/CueVanta.dmg https://github.com/Nagarjuna2997/CueVanta/releases/download/v1.1.1/CueVanta-1.1.1.dmg && hdiutil attach -nobrowse -quiet -mountpoint /tmp/CueVanta-dmg /tmp/CueVanta.dmg && rm -rf /Applications/CueVanta.app && ditto /tmp/CueVanta-dmg/CueVanta.app /Applications/CueVanta.app && hdiutil detach -quiet /tmp/CueVanta-dmg && open /Applications/CueVanta.app
+```
 
-  ```bash
-  xattr -dr com.apple.quarantine /Applications/CueVanta.app
-  ```
+It downloads CueVanta 1.1.1, puts it in your **Applications** folder and opens it, with no security warning. The same
+line updates an older CueVanta; quit CueVanta first if it's running.
 
-On macOS 14 Sonoma, you can also right-click CueVanta in Applications and choose **Open**. A new version downloaded
-later needs the same step once.
+### Or by hand
+
+1. Download `CueVanta-1.1.1.dmg` from the [latest release](https://github.com/Nagarjuna2997/CueVanta/releases/latest).
+2. Double-click it. In the window that opens, drag **CueVanta** onto the **Applications** folder.
+3. Open **CueVanta** from your **Applications** folder, not from that window.
+4. macOS says **"CueVanta" Not Opened** because CueVanta isn't notarized by Apple yet. Click **Done**, not **Move to
+   Trash**.
+5. Open **System Settings > Privacy & Security** and scroll down. Next to "CueVanta was blocked to protect your Mac",
+   click **Open Anyway**, then confirm with Touch ID or your password. CueVanta opens, and from then on it opens
+   normally.
 
 **Requirements:** macOS 14 Sonoma or later on a Mac with Apple Silicon (M1 or later). About 150 MB of disk for the
 speech model, plus about 2 GB for `llama3.2` if you use Ollama.
