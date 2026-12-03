@@ -59,11 +59,20 @@ telemetry.
 2. Open it and drag **CueVanta** into **Applications**.
 3. Open CueVanta from **Applications**.
 
-**The first time you open it,** macOS may say it can't check CueVanta for malicious software. That's because the app
-isn't notarized by Apple yet. Close the message (don't move the app to the Trash), then do one of these:
+**The first time you open it,** macOS says **"CueVanta" Not Opened** because Apple could not verify it. macOS shows
+this for any downloaded app that isn't notarized by Apple, and CueVanta isn't notarized yet. Click **Done** (not
+**Move to Trash**), then do one of these once:
 
-- Go to **System Settings > Privacy & Security**, scroll down, click **Open Anyway** and confirm.
-- On macOS 14 Sonoma, you can also right-click CueVanta in Applications and choose **Open**.
+- Go to **System Settings > Privacy & Security**, scroll down to "CueVanta was blocked to protect your Mac", click
+  **Open Anyway**, and confirm with Touch ID or your password.
+- Or paste this into Terminal and press Return, then open CueVanta again:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/CueVanta.app
+  ```
+
+On macOS 14 Sonoma, you can also right-click CueVanta in Applications and choose **Open**. A new version downloaded
+later needs the same step once.
 
 **Requirements:** macOS 14 Sonoma or later on a Mac with Apple Silicon (M1 or later). About 150 MB of disk for the
 speech model, plus about 2 GB for `llama3.2` if you use Ollama.
