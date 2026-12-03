@@ -27,6 +27,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.youtube.com/watch?v=gQ4bfKqmyn8"><img src="https://img.youtube.com/vi/gQ4bfKqmyn8/maxresdefault.jpg" width="560" alt="Video: installing CueVanta and a full mock interview"></a><br>
+  <a href="https://www.youtube.com/watch?v=gQ4bfKqmyn8">▶ Watch the video: installing CueVanta and a full mock interview</a>
+</p>
+
+<p align="center">
   <img src="docs/images/new-session.png" width="560" alt="Starting an interview session with a resume and a job description attached and STAR answers">
 </p>
 
