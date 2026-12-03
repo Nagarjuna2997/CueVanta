@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/Nagarjuna2997/CueVanta/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Mac-0A84FF?style=for-the-badge&amp;logo=apple&amp;logoColor=white" height="44" alt="Download for Mac"></a>
-  <a href="#windows-preview"><img src="https://img.shields.io/badge/Windows%20preview-0078D4?style=for-the-badge" height="44" alt="Windows preview"></a>
+  <a href="https://github.com/Nagarjuna2997/CueVanta/releases/tag/windows-v1.1.0"><img src="https://img.shields.io/badge/Download%20for%20Windows%20%28preview%29-0078D4?style=for-the-badge" height="44" alt="Download for Windows (preview)"></a>
 </p>
 
 <p align="center">
